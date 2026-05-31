@@ -1,0 +1,29 @@
+# A sample job for Day16CICD
+
+resources:
+  jobs:
+    sample_job:
+      name: sample_job_${var.env_name}
+
+      trigger:
+        periodic:
+          interval: 1
+          unit: DAYS
+
+      parameters:
+        - name: catalog
+          default: ${var.catalog}
+        - name: schema
+          default: ${var.schema}
+        - name: env_name
+          default: ${var.env_name}
+
+      tasks:
+        - task_key: notebook_task
+          notebook_task:
+            notebook_path: ../src/sample_notebook.ipynb
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}
+              env_name: ${var.env_name}
+          existing_cluster_id: 0518-113015-mj1zhs74

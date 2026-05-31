@@ -1,0 +1,50 @@
+bundle:
+  name: Day16CICD
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    description: The catalog to use
+    default: gulshan_dbx_hybrid
+  schema:
+    description: The schema to use
+    default: dev
+  env_name:
+    description: The deployment environment
+    default: dev
+
+targets:
+
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://adb-7405615239744079.19.azuredatabricks.net
+    variables:
+      catalog: gulshan_dbx_hybrid
+      schema: dev
+      env_name: dev
+
+  staging:
+    mode: development
+    workspace:
+      host: https://adb-7405615239744079.19.azuredatabricks.net
+    variables:
+      catalog: gulshan_dbx_hybrid
+      schema: staging
+      env_name: staging
+
+  prod:
+    mode: production
+    workspace:
+      host: https://adb-7405615239744079.19.azuredatabricks.net
+      root_path: /Workspace/Users/dbxadmin@nonofficialformegmail.onmicrosoft.com/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      catalog: gulshan_dbx_hybrid
+      schema: prod
+      env_name: prod
+    permissions:
+      - user_name: dbxadmin@nonofficialformegmail.onmicrosoft.com
+        level: CAN_MANAGE
